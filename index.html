@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>RE:OBJECT — вещи получают вторую жизнь</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline"><span>ЦИФРОВОЙ АРХИВ ВЕЩЕЙ</span><span>№ 001 — 026 / RE:OBJECT</span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="RE:OBJECT главная">RE<span>:</span>OBJECT</a>
+    <nav>
+      <a href="#archive">Архив</a>
+      <a href="#how">Как это работает</a>
+    </nav>
+    <button class="button button-dark" id="openCreate">＋ Передать вещь</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> НЕ МУСОР. ПОТЕНЦИАЛ.</p>
+        <h1>У каждой вещи<br>есть <em>следующая</em><br>глава.</h1>
+        <p class="hero-text">Архив предметов, которые ищут нового владельца, реставратора или неожиданное применение.</p>
+        <a class="text-link" href="#archive">Исследовать архив <span>↘</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="art-label label-top">OBJECT STUDY<br><b>№ 014 / CHAIR</b></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="chair-art"><div class="chair-back"></div><div class="chair-seat"></div><div class="chair-leg leg-a"></div><div class="chair-leg leg-b"></div><div class="chair-leg leg-c"></div><div class="chair-leg leg-d"></div></div>
+        <div class="art-sticker">GIVE IT<br>ANOTHER<br><strong>LIFE ↗</strong></div>
+        <div class="art-label label-bottom">FOUND / 2024<br>STATUS: WAITING</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="statObjects">26</strong><span>объектов в архиве</span></div>
+      <div><strong id="statSaved">18</strong><span>уже спасено</span></div>
+      <div><strong>∞</strong><span>возможных историй</span></div>
+      <p>Не покупай новое,<br>пока старое может стать другим.</p>
+    </section>
+
+    <section class="archive section" id="archive">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / КОЛЛЕКЦИЯ</p><h2>Найди свой <em>объект.</em></h2></div>
+        <div class="archive-count"><span id="resultsCount">8</span> ОБЪЕКТОВ</div>
+      </div>
+      <div class="filters">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Название, материал, история…"></label>
+        <select id="categoryFilter" aria-label="Категория">
+          <option value="all">Все категории</option><option value="Мебель">Мебель</option><option value="Техника">Техника</option><option value="Декор">Декор</option><option value="Одежда">Одежда</option><option value="Материалы">Материалы</option>
+        </select>
+        <select id="statusFilter" aria-label="Статус">
+          <option value="all">Любой статус</option><option value="available">Ищет владельца</option><option value="reserved">Забронировано</option><option value="saved">Спасено</option>
+        </select>
+        <select id="sortFilter" aria-label="Сортировка">
+          <option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="chips" id="quickFilters">
+        <button class="chip active" data-chip="all">Все</button><button class="chip" data-chip="free">Можно забрать бесплатно</button><button class="chip" data-chip="repair">Нужен ремонт</button><button class="chip" data-chip="idea">Есть идея переделки</button>
+      </div>
+      <div class="object-grid" id="objectGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>∅</span><h3>Таких объектов пока нет</h3><p>Попробуй изменить фильтры или передай в архив свою вещь.</p><button class="button button-dark" id="emptyCreate">Добавить объект</button></div>
+    </section>
+
+    <section class="how section" id="how">
+      <p class="eyebrow">02 / ПРИНЦИП</p><h2>Вещь не заканчивается.<br><em>Меняется её роль.</em></h2>
+      <div class="steps">
+        <article><span>01</span><h3>Оставь след</h3><p>Расскажи, откуда предмет и почему он больше не нужен тебе.</p></article>
+        <article><span>02</span><h3>Найди продолжение</h3><p>Кто-то заберёт его, восстановит или придумает новое применение.</p></article>
+        <article><span>03</span><h3>Покажи «после»</h3><p>Добавь результат — и история предмета станет частью архива.</p></article>
+      </div>
+    </section>
+    <section class="bottom-cta"><p class="eyebrow">У ТЕБЯ ЕСТЬ ЧТО-ТО ИНТЕРЕСНОЕ?</p><h2>Не выбрасывай.<br><em>Передай дальше.</em></h2><button class="button button-light" id="bottomCreate">＋ Добавить вещь в архив</button></section>
+  </main>
+  <footer><a class="brand" href="#">RE<span>:</span>OBJECT</a><span>PROJECT ABOUT SECOND LIFE OF OBJECTS</span><span>© 2026</span></footer>
+
+  <dialog id="detailDialog" class="dialog"><button class="close" data-close aria-label="Закрыть">×</button><div id="detailContent"></div></dialog>
+  <dialog id="createDialog" class="dialog form-dialog"><button class="close" data-close aria-label="Закрыть">×</button><p class="eyebrow">НОВАЯ ИСТОРИЯ</p><h2>Добавить <em>объект</em></h2>
+    <form id="createForm">
+      <label>Название<input name="title" required maxlength="70" placeholder="Например, лампа из мастерской"></label>
+      <div class="form-row"><label>Категория<select name="category"><option>Мебель</option><option>Техника</option><option>Декор</option><option>Одежда</option><option>Материалы</option></select></label><label>Состояние<select name="condition"><option>Хорошее</option><option>Нужен ремонт</option><option>На детали</option><option>Необычный материал</option></select></label></div>
+      <label>История предмета<textarea name="story" required rows="3" placeholder="Почему он ищет нового владельца?"></textarea></label>
+      <label>Идея нового применения<input name="idea" placeholder="Можно превратить в…"></label>
+      <div class="form-row"><label>Стоимость<select name="price"><option value="0">Бесплатно</option><option value="1">Обмен</option><option value="2">Указать в переписке</option></select></label><label>Имя автора<input name="owner" required placeholder="Как к тебе обращаться"></label></div>
+      <button class="button button-dark submit" type="submit">Опубликовать объект ↗</button><p class="form-note">Демо-проект: данные сохраняются в браузере на этом устройстве.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
